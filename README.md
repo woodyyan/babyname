@@ -1,6 +1,6 @@
 # 落名 · 取名工作台
 
-把「喜欢的字」变成可解释、可迭代的候选名字。单文件静态网页，双击 `index.html` 即可使用，无后端、无外部依赖、无网络请求。
+把「喜欢的字」变成可解释、可迭代的候选名字。单文件静态网页，双击 `index.html` 即可使用，无后端、无外部请求；字库、引擎、样式与交互全部内嵌。仅浏览器标签 / iOS 主屏图标需要同目录的两个静态图片文件（缺失不影响功能）。
 
 ## 设计思路
 
@@ -64,6 +64,8 @@ python3 -m http.server 8000
 | 文件 | 用途 |
 | --- | --- |
 | `index.html` | 交付物：单文件静态页，内嵌字库数据、引擎、样式与交互 |
+| `favicon.ico` | 浏览器标签图标，16/32/48 三尺寸，由 16px 光学优化版 SVG 渲染 |
+| `apple-touch-icon.png` | iPhone「添加到主屏幕」图标，180×180 实色底，由主色版 SVG 渲染 |
 | `tools/shell_head.html` | 页面结构与 CSS 源文件 |
 | `tools/ui_script.js` | UI 层源文件（状态、渲染、事件委托、键盘导航） |
 | `tools/app_template.html` | 完整模板，第一个 `<script>` 块存放 `CHAR_META` / `SEED_POOL` / `NAME_ENGINE` |
@@ -101,6 +103,7 @@ python3 tools/build.py
    - 无需环境变量
 5. 点 **Deploy**，几十秒后得到 `https://<项目名>.vercel.app`。
 6. 之后每次 `git push origin main`，Vercel 自动重新部署。可在 **Project → Settings → Domains** 绑自定义域名。
+7. `favicon.ico` 与 `apple-touch-icon.png` 位于仓库根目录，会随静态站点一起托管。iPhone 上已添加过的主屏图标有缓存，需删除后重新「添加到主屏幕」才会显示新图标。
 
 命令行替代方式：
 
