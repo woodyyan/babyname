@@ -18,6 +18,9 @@
   }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
   const $=id=>document.getElementById(id);
+  const MOBILE=window.matchMedia('(max-width:1080px)');
+  function openSheet(){ if(!MOBILE.matches) return; document.body.classList.add('sheet-open'); const d=$('detail'); if(d) d.scrollTop=0; }
+  function closeSheet(){ document.body.classList.remove('sheet-open'); }
   function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),1400); }
 
   function surnameInfo(){
@@ -142,7 +145,7 @@
     if(r.unknown.length) tags.push('<span class="tag warn">'+r.unknown.join('')+' 未收录读音 · 音形义按中性计</span>');
     const dt=E.DIMS.map(([k,n])=>'<div class="dtrow"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+r.dims[k]+'%"></div></div><em>'+Math.round(r.dims[k])+'</em></div>').join('');
     $('detailBody').innerHTML=
-      '<div class="dhead"><span class="eyebrow">聚焦详情</span><span class="eyebrow num">NO. '+String(idx+1).padStart(2,'0')+'</span></div>'+
+      '<div class="dhead"><span class="eyebrow">聚焦详情</span><span class="eyebrow num">NO. '+String(idx+1).padStart(2,'0')+'</span><button class="dclose" id="detailClose" aria-label="关闭详情">×</button></div>'+
       '<div class="bigname"><span class="sn">'+r.sn+'</span>'+r.given+'</div>'+
       '<div class="bigpy">'+r.py+'</div>'+
       '<div class="dscore"><b>'+r.total.toFixed(1)+'</b><span>综合分 · 六维加权</span></div>'+
@@ -155,10 +158,11 @@
     const body=$('detailBody'); body.classList.remove('fadein'); void body.offsetWidth; body.classList.add('fadein');
   }
 
-  function selectRow(full){
+  function selectRow(full,open){
     SEL=full;
     [...document.querySelectorAll('[data-row]')].forEach(x=>x.classList.toggle('sel',x.dataset.row===full));
     renderDetail();
+    if(open) openSheet();
   }
 
   function renderAll(sideOnly){
@@ -206,14 +210,15 @@
 
   document.addEventListener('click',e=>{
     const T=(e.target&&e.target.closest)?e.target:null; if(!T) return;
+    if(T.id==='sheetMask'||T.id==='detailClose'){ closeSheet(); return; }
     const cp=T.closest('[data-copy]'); if(cp){ copyName(cp.dataset.copy); return; }
     const lk=T.closest('[data-like]'); if(lk){ toggleLike(lk.dataset.like); return; }
     const rj=T.closest('[data-reject]'); if(rj){ reject(rj.dataset.reject); return; }
     const del=T.closest('[data-del]'); if(del){ S.pool=S.pool.filter(x=>x!==del.dataset.del); S.page=1; save(); renderAll(); return; }
     const pg=T.closest('[data-page]'); if(pg){ const a=pg.dataset.page; goPage(a==='first'?1:a==='last'?PAGES:a==='prev'?S.page-1:S.page+1,PAGES); return; }
-    const row=T.closest('[data-row]'); if(row){ selectRow(row.dataset.row); return; }
+    const row=T.closest('[data-row]'); if(row){ selectRow(row.dataset.row,true); return; }
     if(T.id==='addBtn') addChar();
-    if(T.id==='resetBtn'){ S=JSON.parse(JSON.stringify(DEF)); SEL=null; save(); renderAll(); toast('已恢复默认字池与权重'); }
+    if(T.id==='resetBtn'){ closeSheet(); S=JSON.parse(JSON.stringify(DEF)); SEL=null; save(); renderAll(); toast('已恢复默认字池与权重'); }
   });
   function addChar(){
     const v=Array.from(($('newChar').value||'').replace(/[^\p{Script=Han}]/gu,''))[0]||'';
@@ -242,8 +247,10 @@
     const j=T.closest('.pager .jump');
     if(j){ goPage(j.value,PAGES); }
   });
+  window.addEventListener('resize',()=>{ if(!MOBILE.matches) closeSheet(); });
   document.addEventListener('keydown',e=>{
     const T=(e.target&&e.target.closest)?e.target:null;
+    if(e.key==='Escape'&&document.body.classList.contains('sheet-open')){ e.preventDefault(); closeSheet(); return; }
     if(T&&T.closest('.pager .jump')&&e.key==='Enter'){ e.preventDefault(); goPage(T.value,PAGES); return; }
     const ae=document.activeElement;
     if(ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName||'')) return;
@@ -254,8 +261,8 @@
       if(!rows.length) return;
       const i=rows.findIndex(x=>x.dataset.row===SEL);
       const j=e.key==='ArrowDown'?Math.min(rows.length-1,i+1):Math.max(0,i-1);
-      selectRow(rows[j].dataset.row);
-      if(rows[j].scrollIntoView){ try{ rows[j].scrollIntoView({block:'nearest'}); }catch(err){} }
+      selectRow(rows[j].dataset.row,true);
+      if(rows[j].scrollIntoView&&!MOBILE.matches){ try{ rows[j].scrollIntoView({block:'nearest'}); }catch(err){} }
       e.preventDefault();
     }
   });

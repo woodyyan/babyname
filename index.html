@@ -31,16 +31,17 @@ button,input,select{font-family:inherit}
 /* masthead */
 .masthead{padding:26px 0 0}
 .brandrow{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px}
-.brand{display:flex;align-items:center;gap:11px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.brandmain{display:flex;align-items:center;gap:11px;white-space:nowrap}
 .mark{width:30px;height:30px;display:block;flex:none}
 .brand b{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em}
-.brand span{font-size:12px;color:var(--ink3);margin-left:2px}
-.brandright{display:flex;align-items:center;gap:18px}
+.brandsub{font-size:12px;color:var(--ink3);padding-left:41px;white-space:nowrap}
 .linkbtn{border:none;background:none;color:var(--ink2);font-size:12px;cursor:pointer;padding:4px}
 .linkbtn:hover{color:var(--jade-deep)}
 .hero{display:grid;grid-template-columns:230px minmax(280px,1fr) 330px;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .hcell{padding:18px 24px}
 .hcell+.hcell{border-left:1px solid var(--line2)}
+.hlabel{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .surname-big{font-size:54px;line-height:1.05;font-weight:500;letter-spacing:.08em;margin:4px 0 8px;color:var(--ink)}
 .surname-big.empty{color:var(--ink3)}
 .sinput{display:flex;gap:6px}
@@ -140,7 +141,8 @@ input[type=range]{width:100%;accent-color:var(--jade);height:14px;margin:0}
 .detail::-webkit-scrollbar{width:5px}.detail::-webkit-scrollbar-thumb{background:#DCDCD2;border-radius:5px}
 .dtop{height:4px;background:var(--cinnabar);border-radius:16px 16px 0 0}
 .dbody{padding:20px 22px 22px}
-.dhead{display:flex;justify-content:space-between;align-items:baseline}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dclose{display:none;border:none;background:none;color:var(--ink3);font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
 .bigname{font-size:42px;font-weight:500;letter-spacing:.08em;line-height:1.25;margin:12px 0 2px}
 .bigname .sn{font-size:22px;color:var(--ink2);margin-right:5px;letter-spacing:.03em}
 .bigpy{font-size:12px;color:var(--ink3);letter-spacing:.07em}
@@ -169,19 +171,44 @@ input[type=range]{width:100%;accent-color:var(--jade);height:14px;margin:0}
 @keyframes fade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
 footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3);line-height:1.8}
 footer b{color:var(--ink2);font-weight:500}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.footactions{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.footactions .linkbtn{padding:4px 0;font-size:11px}
+.sheetmask{display:none;position:fixed;inset:0;background:rgba(30,51,46,.34);z-index:29;opacity:0;transition:opacity .24s}
+body.sheet-open{overflow:hidden}
+body.sheet-open .sheetmask{display:block;opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.show{opacity:1}
 .kbd{font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:#fff}
 @media(max-width:1280px){.workspace{grid-template-columns:240px minmax(0,1fr) 310px}.hero{grid-template-columns:200px minmax(240px,1fr) 290px}.hcell{padding:18px}.row{grid-template-columns:30px minmax(100px,1fr) 66px 64px 48px 78px}}
-@media(max-width:1080px){.workspace{grid-template-columns:230px minmax(0,1fr)}.detail{display:none}.hero{grid-template-columns:200px 1fr}.hcell:last-child{display:none}}
-@media(max-width:760px){.wrap{padding:0 16px 40px}.hero{grid-template-columns:1fr}.hcell+.hcell{border-left:none;border-top:1px solid var(--line2)}.hcell:last-child{display:block}.workspace{grid-template-columns:1fr}.controls{position:static;max-height:none}.row{grid-template-columns:28px minmax(90px,1fr) 60px 48px 76px}.row .badges{display:none}}
+@media(max-width:1080px){
+  .workspace{grid-template-columns:230px minmax(0,1fr)}
+  .hero{grid-template-columns:200px 1fr}.hcell:last-child{display:none}
+  .detail{display:block;position:fixed;z-index:30;left:50%;right:auto;top:auto;bottom:0;
+    width:min(100%,520px);max-height:86vh;padding:0;border-radius:18px 18px 0 0;
+    box-shadow:0 -8px 40px rgba(30,51,46,.18);overscroll-behavior:contain;
+    transform:translate(-50%,102%);transition:transform .26s cubic-bezier(.22,.8,.3,1)}
+  body.sheet-open .detail{transform:translate(-50%,0)}
+  .detail .dtop{border-radius:18px 18px 0 0}
+  .detail .dacts{position:sticky;bottom:0;background:#fff;padding:12px 0 4px;margin-top:12px;box-shadow:0 -10px 14px rgba(255,255,255,.92)}
+  .dclose{display:block}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px 40px}.masthead{padding-top:18px}.brandrow{padding-bottom:14px}
+  .brandsub{padding-left:0;font-size:11px}.hcell{padding:14px 16px}
+  .surname-big{font-size:44px;margin:2px 0 6px}
+  .hero{grid-template-columns:1fr}.hcell+.hcell{border-left:none;border-top:1px solid var(--line2)}.hcell:last-child{display:block}
+  .hcell:last-child .sort-hint{display:none}
+  .workspace{grid-template-columns:1fr}.controls{position:static;max-height:none}
+  .row{grid-template-columns:28px minmax(90px,1fr) 60px 48px 76px}.row .badges{display:none}
+  .detail{width:100%;max-height:88vh}.dbody{padding:18px 18px 24px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="masthead">
     <div class="brandrow">
-      <div class="brand"><svg class="mark" viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
+      <div class="brand"><div class="brandmain"><svg class="mark" viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
         <g stroke="#2C4741" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round" fill="none">
           <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
           <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
@@ -191,8 +218,7 @@ footer b{color:var(--ink2);font-weight:500}
         </g>
         <path d="M16.3 14.3 H21.6 V16.55 A5.05 5.05 0 0 1 16.55 21.6 H14.3 V16.3 A2 2 0 0 1 16.3 14.3 Z" fill="#B65442"/>
         <rect x="16.5" y="16.5" width="3.2" height="3.2" rx="0.75" fill="#F7F4EC"/>
-      </svg><b>落名</b><span>取名工作台 · 分层漏斗 / 六维打分 / 偏好反馈</span></div>
-      <div class="brandright"><span class="live"><i></i>实时计算</span><button class="linkbtn" id="resetBtn">清空反馈与本地记录 ↺</button></div>
+      </svg><b>落名</b></div><div class="brandsub">取名工作台 · 分层漏斗 / 六维打分 / 偏好反馈</div></div>
     </div>
     <div class="hero">
       <div class="hcell">
@@ -202,7 +228,7 @@ footer b{color:var(--ink2);font-weight:500}
         <div class="reading" id="reading"></div>
       </div>
       <div class="hcell">
-        <div class="eyebrow">候选收敛</div>
+        <div class="hlabel"><div class="eyebrow">候选收敛</div><span class="live"><i></i>实时计算</span></div>
         <div class="fbars" id="funnel"></div>
       </div>
       <div class="hcell">
@@ -275,11 +301,15 @@ footer b{color:var(--ink2);font-weight:500}
 
   <footer>
     <b>数据与边界</b>：字音、笔画、结构来自 cnchar 字库（GB2312 一级 3758 字），多音姓氏另作覆盖；出处为人工整理的诗文引句，未收录出处的字按中性计分；「重名」为取名常用度粗估，非官方重名数据；谐音检测只覆盖普通话常见歧义词，<b>家族避讳、气质与生僻字能否上户仍需人工终审</b>。程序输出的是候选与证据，不是最终决策。
+    <div class="footactions"><button class="linkbtn" id="resetBtn">清空反馈与本地记录 ↺</button></div>
   </footer>
 </div>
+<div class="sheetmask" id="sheetMask"></div>
 <div class="toast" id="toast"></div>
 
 <script>
+
+
 
 
 
@@ -516,6 +546,8 @@ window.NAME_ENGINE = (function(){
 
 
 
+
+
 </script>
 
 <script>
@@ -539,6 +571,9 @@ window.NAME_ENGINE = (function(){
   }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
   const $=id=>document.getElementById(id);
+  const MOBILE=window.matchMedia('(max-width:1080px)');
+  function openSheet(){ if(!MOBILE.matches) return; document.body.classList.add('sheet-open'); const d=$('detail'); if(d) d.scrollTop=0; }
+  function closeSheet(){ document.body.classList.remove('sheet-open'); }
   function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),1400); }
 
   function surnameInfo(){
@@ -663,7 +698,7 @@ window.NAME_ENGINE = (function(){
     if(r.unknown.length) tags.push('<span class="tag warn">'+r.unknown.join('')+' 未收录读音 · 音形义按中性计</span>');
     const dt=E.DIMS.map(([k,n])=>'<div class="dtrow"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+r.dims[k]+'%"></div></div><em>'+Math.round(r.dims[k])+'</em></div>').join('');
     $('detailBody').innerHTML=
-      '<div class="dhead"><span class="eyebrow">聚焦详情</span><span class="eyebrow num">NO. '+String(idx+1).padStart(2,'0')+'</span></div>'+
+      '<div class="dhead"><span class="eyebrow">聚焦详情</span><span class="eyebrow num">NO. '+String(idx+1).padStart(2,'0')+'</span><button class="dclose" id="detailClose" aria-label="关闭详情">×</button></div>'+
       '<div class="bigname"><span class="sn">'+r.sn+'</span>'+r.given+'</div>'+
       '<div class="bigpy">'+r.py+'</div>'+
       '<div class="dscore"><b>'+r.total.toFixed(1)+'</b><span>综合分 · 六维加权</span></div>'+
@@ -676,10 +711,11 @@ window.NAME_ENGINE = (function(){
     const body=$('detailBody'); body.classList.remove('fadein'); void body.offsetWidth; body.classList.add('fadein');
   }
 
-  function selectRow(full){
+  function selectRow(full,open){
     SEL=full;
     [...document.querySelectorAll('[data-row]')].forEach(x=>x.classList.toggle('sel',x.dataset.row===full));
     renderDetail();
+    if(open) openSheet();
   }
 
   function renderAll(sideOnly){
@@ -727,14 +763,15 @@ window.NAME_ENGINE = (function(){
 
   document.addEventListener('click',e=>{
     const T=(e.target&&e.target.closest)?e.target:null; if(!T) return;
+    if(T.id==='sheetMask'||T.id==='detailClose'){ closeSheet(); return; }
     const cp=T.closest('[data-copy]'); if(cp){ copyName(cp.dataset.copy); return; }
     const lk=T.closest('[data-like]'); if(lk){ toggleLike(lk.dataset.like); return; }
     const rj=T.closest('[data-reject]'); if(rj){ reject(rj.dataset.reject); return; }
     const del=T.closest('[data-del]'); if(del){ S.pool=S.pool.filter(x=>x!==del.dataset.del); S.page=1; save(); renderAll(); return; }
     const pg=T.closest('[data-page]'); if(pg){ const a=pg.dataset.page; goPage(a==='first'?1:a==='last'?PAGES:a==='prev'?S.page-1:S.page+1,PAGES); return; }
-    const row=T.closest('[data-row]'); if(row){ selectRow(row.dataset.row); return; }
+    const row=T.closest('[data-row]'); if(row){ selectRow(row.dataset.row,true); return; }
     if(T.id==='addBtn') addChar();
-    if(T.id==='resetBtn'){ S=JSON.parse(JSON.stringify(DEF)); SEL=null; save(); renderAll(); toast('已恢复默认字池与权重'); }
+    if(T.id==='resetBtn'){ closeSheet(); S=JSON.parse(JSON.stringify(DEF)); SEL=null; save(); renderAll(); toast('已恢复默认字池与权重'); }
   });
   function addChar(){
     const v=Array.from(($('newChar').value||'').replace(/[^\p{Script=Han}]/gu,''))[0]||'';
@@ -763,8 +800,10 @@ window.NAME_ENGINE = (function(){
     const j=T.closest('.pager .jump');
     if(j){ goPage(j.value,PAGES); }
   });
+  window.addEventListener('resize',()=>{ if(!MOBILE.matches) closeSheet(); });
   document.addEventListener('keydown',e=>{
     const T=(e.target&&e.target.closest)?e.target:null;
+    if(e.key==='Escape'&&document.body.classList.contains('sheet-open')){ e.preventDefault(); closeSheet(); return; }
     if(T&&T.closest('.pager .jump')&&e.key==='Enter'){ e.preventDefault(); goPage(T.value,PAGES); return; }
     const ae=document.activeElement;
     if(ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName||'')) return;
@@ -775,8 +814,8 @@ window.NAME_ENGINE = (function(){
       if(!rows.length) return;
       const i=rows.findIndex(x=>x.dataset.row===SEL);
       const j=e.key==='ArrowDown'?Math.min(rows.length-1,i+1):Math.max(0,i-1);
-      selectRow(rows[j].dataset.row);
-      if(rows[j].scrollIntoView){ try{ rows[j].scrollIntoView({block:'nearest'}); }catch(err){} }
+      selectRow(rows[j].dataset.row,true);
+      if(rows[j].scrollIntoView&&!MOBILE.matches){ try{ rows[j].scrollIntoView({block:'nearest'}); }catch(err){} }
       e.preventDefault();
     }
   });
