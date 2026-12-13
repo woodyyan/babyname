@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>诗名 · 取名工作台</title>
+<style>
+:root{
+  --bg:#FAFAFA; --card:#FFFFFF; --line:#E8E8ED; --line2:#F2F2F5;
+  --ink:#16161A; --ink2:#6B6B73; --ink3:#A2A2AA;
+  --blue:#2563EB; --blue-soft:#F0F5FF; --blue-line:#D9E5FF;
+  --amber:#B45309; --amber-soft:#FFF7EA; --amber-line:#F3DFC0;
+  --green:#0F766E; --green-soft:#EDF8F6;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --sh:0 1px 2px rgba(22,22,26,.03),0 6px 18px rgba(22,22,26,.035);
+  --sh2:0 2px 8px rgba(22,22,26,.06),0 14px 34px rgba(22,22,26,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1500px;margin:0 auto;padding:0 32px 56px}
+.eyebrow{font-size:11px;color:var(--ink3);letter-spacing:.14em;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+
+/* masthead */
+.masthead{padding:26px 0 0}
+.brandrow{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none}
+.brand b{font-size:15px;font-weight:500;letter-spacing:.06em}
+.brand span{font-size:12px;color:var(--ink3);margin-left:2px}
+.brandright{display:flex;align-items:center;gap:18px}
+.linkbtn{border:none;background:none;color:var(--ink2);font-size:12px;cursor:pointer;padding:4px}
+.linkbtn:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:230px minmax(280px,1fr) 330px;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.hcell{padding:18px 24px}
+.hcell+.hcell{border-left:1px solid var(--line2)}
+.surname-big{font-size:54px;line-height:1.05;font-weight:500;letter-spacing:.08em;margin:4px 0 8px;color:var(--ink)}
+.surname-big.empty{color:var(--ink3)}
+.sinput{display:flex;gap:6px}
+.sinput input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 10px;font-size:13px;outline:none;color:var(--ink)}
+.sinput input:focus{border-color:var(--blue);background:#fff}
+.reading{font-size:11px;color:var(--blue);margin-top:7px;min-height:17px}
+.reading button{background:none;border:none;color:var(--blue);font-size:11px;padding:0 0 0 6px;cursor:pointer;text-decoration:underline}
+
+/* funnel bars */
+.fbars{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.fbar{display:flex;align-items:center;height:22px;border-radius:5px;background:var(--blue-soft);position:relative;overflow:hidden;transition:width .3s}
+.fbar .fillbar{position:absolute;inset:0;background:var(--blue);opacity:calc(.10 + var(--idx) * .16);border-radius:5px;width:var(--w)}
+.fbar .fn{position:relative;font-size:11px;color:var(--ink2);padding-left:10px;white-space:nowrap}
+.fbar .fv{position:relative;margin-left:auto;padding-right:10px;font-size:12px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpigrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border-radius:12px;overflow:hidden;margin-top:10px;border:1px solid var(--line2)}
+.kpi{background:#fff;padding:11px 14px}
+.kpi b{display:block;font-size:24px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--ink3)}
+.kpi.hi b{color:var(--blue)}
+
+/* workspace */
+.workspace{display:grid;grid-template-columns:262px minmax(0,1fr) 350px;gap:18px;align-items:start;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.controls{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin;padding:4px 18px 16px}
+.controls::-webkit-scrollbar{width:5px}.controls::-webkit-scrollbar-thumb{background:#E0E0E6;border-radius:5px}
+.sec{padding:13px 0;border-bottom:1px solid var(--line2)}
+.sec:last-child{border-bottom:none}
+.lbl{font-size:11px;font-weight:500;color:var(--ink2);letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.hint{font-size:10px;color:var(--ink3);font-weight:400;letter-spacing:0}
+input[type=text],select{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:13px;color:var(--ink);outline:none;transition:border-color .15s}
+input[type=text]:focus,select:focus{border-color:var(--blue)}
+input[type=text]::placeholder{color:var(--ink3)}
+.pool{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.chip{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue);border-radius:7px;padding:2px 3px 2px 7px;font-size:14px;line-height:1.4}
+.chip.unknown{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+.chip button{border:none;background:none;color:inherit;opacity:.45;cursor:pointer;font-size:12px;line-height:1;padding:2px;font-family:inherit}
+.chip button:hover{opacity:1}
+.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .15s;line-height:1.4}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{opacity:.88;color:#fff}
+.btn:disabled{opacity:.32;cursor:default}
+.btn:disabled:hover{border-color:var(--line);color:var(--ink)}
+.legend{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink3);margin-top:9px}
+.legend i{width:9px;height:9px;border-radius:3px;background:var(--amber-soft);border:1px solid var(--amber-line);flex:none}
+.sw{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);cursor:pointer;margin-bottom:7px}
+.sw input{accent-color:var(--blue);width:14px;height:14px;margin:0}
+.selects{display:flex;gap:6px}
+.wrow{display:grid;grid-template-columns:20px 1fr 24px;align-items:center;gap:8px;margin-bottom:6px}
+.wrow label{font-size:11px;color:var(--ink2)}
+.wrow output{font-size:10px;color:var(--ink3);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);height:14px;margin:0}
+.note{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:9px;padding:9px 11px;font-size:11px;color:var(--ink2);line-height:1.55}
+.note b{color:var(--blue);font-weight:500}
+.sort-hint{font-size:10px;color:var(--ink3);margin-top:8px;line-height:1.5}
+
+/* list */
+.listpane{min-width:0}
+.listhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 2px 10px;flex-wrap:wrap}
+.listhead h2{font-size:16px;font-weight:500;margin:0;letter-spacing:.02em}
+.listhead .meta{font-size:11px;color:var(--ink2);margin-top:2px}
+.pager{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pager.bottom{justify-content:center;margin-top:14px}
+.pager .btn{padding:4px 9px;font-size:12px}
+.pager .info{font-size:11px;color:var(--ink2);margin:0 4px;font-variant-numeric:tabular-nums}
+.pager input[type=number]{width:48px;padding:3px 4px;text-align:center;border-radius:7px;font-size:11px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.row{display:grid;grid-template-columns:34px minmax(120px,1fr) 74px 76px 54px 84px;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .14s,box-shadow .14s;position:relative;min-height:56px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#FBFCFF}
+.row.sel{background:var(--blue-soft)}
+.row.sel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.row .rank{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.row .nm .name{font-size:19px;font-weight:500;letter-spacing:.05em;line-height:1.3;white-space:nowrap}
+.row .nm .name .sn{font-size:13px;color:var(--ink2);margin-right:3px;letter-spacing:.02em}
+.row .nm .py{font-size:10px;color:var(--ink3);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{display:flex;align-items:flex-end;gap:3px;height:22px}
+.spark i{width:7px;border-radius:2px 2px 0 0;background:var(--blue-line);display:block;height:var(--h)}
+.row.sel .spark i{background:var(--blue);opacity:.75}
+.badges{display:flex;gap:4px;flex-wrap:wrap}
+.bdg{font-size:10px;line-height:1.5;padding:1px 5px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink3);white-space:nowrap}
+.bdg.b{color:var(--blue);background:var(--blue-soft);border-color:var(--blue-line)}
+.bdg.g{color:var(--green);background:var(--green-soft);border-color:#CFE9E4}
+.bdg.a{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+.sc{font-size:19px;font-weight:500;color:var(--blue);text-align:right;font-variant-numeric:tabular-nums}
+.rowacts{display:flex;gap:3px;justify-content:flex-end}
+.iconbtn{width:24px;height:24px;border:1px solid transparent;background:none;border-radius:6px;color:var(--ink3);cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;transition:all .14s}
+.iconbtn:hover{background:#fff;border-color:var(--line);color:var(--blue)}
+.iconbtn.on{color:var(--blue);background:var(--blue-soft);border-color:var(--blue-line)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:50px 24px;text-align:center;color:var(--ink2);margin-top:12px}
+.empty b{display:block;font-size:15px;color:var(--ink);font-weight:500;margin-bottom:4px}
+
+/* detail */
+.detail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin;padding:0}
+.detail::-webkit-scrollbar{width:5px}.detail::-webkit-scrollbar-thumb{background:#E0E0E6;border-radius:5px}
+.dtop{height:4px;background:var(--blue);border-radius:16px 16px 0 0}
+.dbody{padding:20px 22px 22px}
+.dhead{display:flex;justify-content:space-between;align-items:baseline}
+.bigname{font-size:42px;font-weight:500;letter-spacing:.08em;line-height:1.25;margin:12px 0 2px}
+.bigname .sn{font-size:22px;color:var(--ink2);margin-right:5px;letter-spacing:.03em}
+.bigpy{font-size:12px;color:var(--ink3);letter-spacing:.07em}
+.dscore{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.dscore b{font-size:34px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1}
+.dscore span{font-size:11px;color:var(--ink3)}
+.radar{display:block;margin:6px auto 2px;width:100%;max-width:230px;height:auto}
+.dtable{margin-top:8px}
+.dtrow{display:grid;grid-template-columns:20px 1fr 26px;gap:8px;align-items:center;margin-bottom:5px;font-size:11px;color:var(--ink2)}
+.dtrow .track{height:4px;background:var(--line2);border-radius:4px;overflow:hidden}
+.dtrow .fill{height:100%;background:var(--blue);border-radius:4px;opacity:.8}
+.dtrow em{font-style:normal;text-align:right;color:var(--ink3);font-variant-numeric:tabular-nums}
+.dsec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.dsec .eyebrow{margin-bottom:8px}
+.quote{border-left:2px solid var(--blue-line);padding:1px 0 1px 9px;margin-bottom:7px;font-size:12px;color:var(--ink2);line-height:1.5}
+.quote.same{border-left-color:var(--blue);color:var(--blue)}
+.quote .src{display:block;color:var(--ink3);font-size:10px;margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;color:var(--ink2);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+.tag.warn{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+.tag.good{color:var(--green);background:var(--green-soft);border-color:#CFE9E4}
+.dacts{display:flex;gap:6px;margin-top:16px}
+.dacts .btn{flex:1;text-align:center}
+.dacts .btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.fadein{animation:fade .22s ease}
+@keyframes fade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3);line-height:1.8}
+footer b{color:var(--ink2);font-weight:500}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+.kbd{font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:#fff}
+@media(max-width:1280px){.workspace{grid-template-columns:240px minmax(0,1fr) 310px}.hero{grid-template-columns:200px minmax(240px,1fr) 290px}.hcell{padding:18px}.row{grid-template-columns:30px minmax(100px,1fr) 66px 64px 48px 78px}}
+@media(max-width:1080px){.workspace{grid-template-columns:230px minmax(0,1fr)}.detail{display:none}.hero{grid-template-columns:200px 1fr}.hcell:last-child{display:none}}
+@media(max-width:760px){.wrap{padding:0 16px 40px}.hero{grid-template-columns:1fr}.hcell+.hcell{border-left:none;border-top:1px solid var(--line2)}.hcell:last-child{display:block}.workspace{grid-template-columns:1fr}.controls{position:static;max-height:none}.row{grid-template-columns:28px minmax(90px,1fr) 60px 48px 76px}.row .badges{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="brandrow">
+      <div class="brand"><div class="mark">名</div><b>诗名</b><span>取名工作台 · 分层漏斗 / 六维打分 / 偏好反馈</span></div>
+      <div class="brandright"><span class="live"><i></i>实时计算</span><button class="linkbtn" id="resetBtn">清空反馈与本地记录 ↺</button></div>
+    </div>
+    <div class="hero">
+      <div class="hcell">
+        <div class="eyebrow">当前姓氏</div>
+        <div class="surname-big" id="surnameBig">林</div>
+        <div class="sinput"><input type="text" id="surname" maxlength="4" placeholder="输入任意单姓 / 复姓"></div>
+        <div class="reading" id="reading"></div>
+      </div>
+      <div class="hcell">
+        <div class="eyebrow">候选收敛</div>
+        <div class="fbars" id="funnel"></div>
+      </div>
+      <div class="hcell">
+        <div class="eyebrow">本轮概览</div>
+        <div class="kpigrid">
+          <div class="kpi"><b id="kPool">0</b><span>字池</span></div>
+          <div class="kpi"><b id="kCombos">0</b><span>组合</span></div>
+          <div class="kpi hi"><b id="kScored">0</b><span>有效候选</span></div>
+          <div class="kpi"><b id="kShown">0</b><span>本页</span></div>
+        </div>
+        <div class="sort-hint" style="margin-top:10px"><span class="kbd">←</span> <span class="kbd">→</span> 翻页 · <span class="kbd">↑</span> <span class="kbd">↓</span> 切换聚焦</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel controls">
+      <div class="sec">
+        <div class="lbl">喜欢的字 <span class="hint" id="poolCount"></span></div>
+        <div class="pool" id="pool"></div>
+        <div class="addrow"><input type="text" id="newChar" placeholder="添加一个字"><button class="btn primary" id="addBtn">添加</button></div>
+        <div class="legend"><i></i>橙底 = 未收录读音 · 音形义按中性计</div>
+      </div>
+      <div class="sec">
+        <div class="lbl">硬约束</div>
+        <input type="text" id="taboo" placeholder="避讳字，逗号或空格分隔">
+        <div style="height:10px"></div>
+        <label class="sw"><input type="checkbox" id="single">也生成单字名</label>
+        <label class="sw"><input type="checkbox" id="strict">严格谐音过滤</label>
+        <div class="selects" style="margin-top:8px"><select id="limit"><option value="10">每页 10 条</option><option value="20">每页 20 条</option><option value="30">每页 30 条</option><option value="50">每页 50 条</option></select></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">排序依据</div>
+        <div class="selects">
+          <select id="sortKey">
+            <option value="total">综合分 · 六维加权</option>
+            <option value="sound">音 · 平仄连读</option>
+            <option value="shape">形 · 笔画结构</option>
+            <option value="sense">义 · 意象</option>
+            <option value="classic">典 · 诗文出处</option>
+            <option value="rare">重 · 独特度</option>
+            <option value="homophone">谐 · 谐音安全</option>
+          </select>
+          <select id="sortDir" style="width:96px;flex:none"><option value="desc">从高到低</option><option value="asc">从低到高</option></select>
+        </div>
+        <div class="sort-hint">综合分 = 下方六维权重加权平均；选单维则按该维度独立排序。</div>
+      </div>
+      <div class="sec">
+        <div class="lbl">六维权重 <span class="hint">拖动即时重排综合分</span></div>
+        <div id="weights"></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">偏好学习</div>
+        <div class="note" id="fbNote"></div>
+      </div>
+    </aside>
+
+    <main class="listpane">
+      <div class="listhead">
+        <div><h2>候选名单</h2><div class="meta" id="barMeta"></div></div>
+        <div class="pager" id="pagerTop"></div>
+      </div>
+      <div class="list" id="cards"></div>
+      <div class="empty" id="empty" style="display:none"><b>暂无候选</b>换个姓氏、放宽约束，或往字池里加几个字。</div>
+      <div class="pager bottom" id="pagerBottom"></div>
+    </main>
+
+    <aside class="panel detail" id="detail"><div class="dtop"></div><div class="dbody" id="detailBody"></div></aside>
+  </div>
+
+  <footer>
+    <b>数据与边界</b>：字音、笔画、结构来自 cnchar 字库（GB2312 一级 3758 字），多音姓氏另作覆盖；出处为人工整理的诗文引句，未收录出处的字按中性计分；「重名」为取名常用度粗估，非官方重名数据；谐音检测只覆盖普通话常见歧义词，<b>家族避讳、气质与生僻字能否上户仍需人工终审</b>。程序输出的是候选与证据，不是最终决策。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+
+
+
+
+/*__HANZI_DATA_SNIPPET__*/
+
+window.CHAR_META = {
+  '画':{img:'器物',note:'书画 · 描摹',heat:3,q:'画栋朝飞南浦云，珠帘暮卷西山雨',b:'王勃《滕王阁诗》'},
+  '岛':{img:'自然',note:'水中陆地 · 独立',heat:2},
+  '米':{img:'器物',note:'粟米 · 温饱',heat:3},
+  '果':{img:'植物',note:'果实 · 圆满',heat:3},
+  '豆':{img:'植物',note:'豆蔻 · 青涩',heat:2,q:'红豆生南国，春来发几枝',b:'王维《相思》'},
+  '锁':{img:'器物',note:'锁 · 收束',heat:2,cool:1},
+  '初':{img:'时间',note:'初始 · 本心',heat:4,q:'江畔何人初见月，江月何年初照人',b:'张若虚《春江花月夜》'},
+  '七':{img:'数量',note:'七 · 数之变',heat:3,q:'七月流火，九月授衣',b:'《诗经·豳风·七月》'},
+  '牧':{img:'动作',note:'牧养 · 旷野',heat:2,q:'牧童骑黄牛，歌声振林樾',b:'袁枚《所见》'},
+  '柚':{img:'植物',note:'柚 · 清香',heat:1,tone:4},
+  '寻':{img:'动作',note:'寻访 · 探求',heat:3,q:'众里寻他千百度',b:'辛弃疾《青玉案·元夕》'},
+  '朵':{img:'植物',note:'花朵 · 轻盈',heat:2},
+  '柴':{img:'器物',note:'柴门 · 质朴',heat:1,q:'柴门闻犬吠，风雪夜归人',b:'刘长卿《逢雪宿芙蓉山主人》'},
+  '梨':{img:'植物',note:'梨花 · 清雪',heat:2,q:'忽如一夜春风来，千树万树梨花开',b:'岑参《白雪歌送武判官归京》'},
+  '葵':{img:'植物',note:'向日葵 · 向阳',heat:1,q:'青青园中葵，朝露待日晞',b:'汉乐府《长歌行》'},
+  '予':{img:'抽象',note:'给予 · 我',heat:2,tone:3},
+  '芽':{img:'植物',note:'新芽 · 生发',heat:2},
+  '妤':{img:'人称',note:'婕妤 · 汉代女官',heat:2},
+  '木':{img:'植物',note:'树木 · 朴拙',heat:4,q:'无边落木萧萧下，不尽长江滚滚来',b:'杜甫《登高》',tag:'luomu'},
+  '半':{img:'数量',note:'半 · 留白',heat:3,cool:1,q:'一道残阳铺水中，半江瑟瑟半江红',b:'白居易《暮江吟》'},
+  '桃':{img:'植物',note:'桃夭 · 明艳',heat:4,q:'桃之夭夭，灼灼其华',b:'《诗经·周南·桃夭》'},
+  '柒':{img:'数量',note:'柒 · 七之大写',heat:1},
+  '瓦':{img:'器物',note:'瓦 · 素朴',heat:1,cool:1,tone:3},
+  '谷':{img:'自然',note:'山谷 · 虚怀',heat:3,q:'出自幽谷，迁于乔木',b:'《诗经·小雅·伐木》'},
+  '粒':{img:'数量',note:'颗粒 · 微物',heat:1},
+  '鹿':{img:'动物',note:'鹿 · 灵逸',heat:2,q:'呦呦鹿鸣，食野之苹',b:'《诗经·小雅·鹿鸣》',tag:'luming'},
+  '布':{img:'器物',note:'布 · 素简',heat:2},
+  '落':{img:'动作',note:'落 · 洒脱',heat:3,cool:1,q:'无边落木萧萧下，不尽长江滚滚来',b:'杜甫《登高》',tag:'luomu'},
+  '满':{img:'抽象',note:'充盈 · 圆满',heat:4,q:'满园春色关不住，一枝红杏出墙来',b:'叶绍翁《游园不值》'},
+  '听':{img:'动作',note:'倾听 · 静',heat:3,q:'小楼一夜听春雨，深巷明朝卖杏花',b:'陆游《临安春雨初霁》',tag:'chunyu'},
+  '袖':{img:'器物',note:'衣袖 · 飘逸',heat:1},
+  '巷':{img:'居所',note:'深巷 · 烟火',heat:1,q:'小楼一夜听春雨，深巷明朝卖杏花',b:'陆游《临安春雨初霁》',tag:'chunyu'},
+  '野':{img:'自然',note:'旷野 · 自在',heat:3,q:'呦呦鹿鸣，食野之苹',b:'《诗经·小雅·鹿鸣》',tag:'luming'},
+  '栀':{img:'植物',note:'栀子 · 清芬',heat:1}
+};
+
+window.SEED_POOL = '画岛米果豆锁初七牧柚寻朵柴梨葵予芽妤木半桃柒瓦谷粒鹿布落满听袖巷野栀'.split('');
+
+window.NAME_ENGINE = (function(){
+  const D = window.HANZI_DATA, SR = window.SURNAME_READING, M = window.CHAR_META;
+  const DIMS = [['sound','音'],['shape','形'],['sense','义'],['classic','典'],['rare','重'],['homophone','谐']];
+  const BAD_WORDS = ['屁股','大便','小便','放屁','傻瓜','笨蛋','白痴','神经病','疯子','倒霉','晦气','棺材','死人','坏蛋','混蛋','零蛋','药罐','病号','傻子','蠢货','尿床','拉稀','呕吐','破产','失业','坐牢','短命','讨债','骂人','打架','秃头','结巴','口吃'];
+  const BAD_PINYIN = ['shabi','shagua','bendan','daomei','siren','guancai','kubi','zhunaodai','fansi','shishi','laji','choubi','tuotai','binghao','xiaohua'];
+  const VOWEL_MARKS = {
+    a:['a','ā','á','ǎ','à'], o:['o','ō','ó','ǒ','ò'], e:['e','ē','é','ě','è'],
+    i:['i','ī','í','ǐ','ì'], u:['u','ū','ú','ǔ','ù'], v:['ü','ǖ','ǘ','ǚ','ǜ']
+  };
+  function toneMark(plain, tone){
+    if(!plain) return '';
+    if(!tone || tone>4 || tone<1) return plain;
+    let idx = -1, key = '';
+    if(plain.indexOf('a')>=0){idx=plain.indexOf('a');key='a';}
+    else if(plain.indexOf('o')>=0){idx=plain.indexOf('o');key='o';}
+    else if(plain.indexOf('e')>=0){idx=plain.indexOf('e');key='e';}
+    else { for(let i=plain.length-1;i>=0;i--){ if('iuv'.indexOf(plain[i])>=0){idx=i;key=plain[i];break;} } }
+    if(idx<0) return plain;
+    return plain.slice(0,idx)+VOWEL_MARKS[key][tone]+plain.slice(idx+1);
+  }
+  function info(ch, override){
+    const d = D[ch];
+    const m = M[ch] || {};
+    const base = d ? {p:d[0], t:d[1], i:d[2], f:d[3], s:d[4], st:d[5], known:true}
+                   : {p:'', t:0, i:'', f:'', s:0, st:'O', known:false};
+    if(m.tone) base.t = m.tone;
+    if(override) { base.p=override[0]; base.t=override[1]; base.i=override[2]; base.f=override[3]; base.known=true; }
+    base.meta = m;
+    return base;
+  }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function ping(ci){ return ci.p; }
+  function isPing(t){ return t===1||t===2; }
+
+  function soundScore(sn, a, b){
+    if(!a.known || !sn.known || (b && !b.known)) return {v:60, why:'读音数据不完整，按中性计'};
+    if(!b){
+      let v=66; const why=[];
+      if(sn.t===a.t) v-=8; else if(isPing(sn.t)!==isPing(a.t)) { v+=10; why.push('平仄交替'); }
+      if(sn.i && sn.i===a.i) v-=8;
+      if(sn.f && sn.f===a.f) v+=5;
+      return {v:clamp(v,0,100), why:why.join('、')};
+    }
+    let v = 72; const why = [];
+    const ts = [sn.t, a.t, b.t];
+    if(ts[0]===ts[1] && ts[1]===ts[2]) { v-=28; why.push('三连同调'); }
+    if(isPing(ts[0])===isPing(ts[1]) && isPing(ts[1])===isPing(ts[2])) { v-=10; why.push('全平或全仄'); }
+    for(let k=0;k<2;k++){
+      if(ts[k]===ts[k+1]) v-=7;
+      else if(isPing(ts[k])!==isPing(ts[k+1])) { v+=6; why.push('平仄交替'); }
+    }
+    if(sn.i && sn.i===a.i) { v-=8; why.push('姓与名同声母'); }
+    if(a.i && a.i===b.i) { v-=5; }
+    if(a.f && a.f===b.f) { v+=7; why.push('叠韵'); }
+    if(sn.f && sn.f===a.f) v+=3;
+    return {v:clamp(v,0,100), why:why.join('、')};
+  }
+  function shapeScore(a,b){
+    if(!b) return {v:a.s?clamp(64+(a.s>=6&&a.s<=14?16:0),0,100):60, why:'单字笔画'};
+    if(!a.s || !b.s) return {v:60,why:'笔画数据缺失，按中性计'};
+    let v=55; const why=[];
+    const d=Math.abs(a.s-b.s), sum=a.s+b.s;
+    if(d<=3) v+=12; else if(d<=6) v+=7; else if(d>12) v-=14;
+    if(sum>=12 && sum<=24) v+=10; else if(sum<8) v-=6; else if(sum>30) v-=9;
+    if(a.st===b.st) v-=7;
+    else if(['L','U','D','S'].indexOf(a.st)>=0 && ['L','U','D','S'].indexOf(b.st)>=0) { v+=6; why.push('结构互补'); }
+    if(d<=3) why.push('笔画均衡');
+    return {v:clamp(v,0,100), why:why.join('、')};
+  }
+  const PAIR = {
+    '植物|植物':12,'植物|自然':14,'自然|植物':14,'自然|动物':14,'动物|自然':14,
+    '动物|植物':12,'植物|动物':12,'器物|自然':10,'自然|器物':10,'器物|植物':10,'植物|器物':10,
+    '动作|自然':15,'自然|动作':15,'动作|植物':14,'植物|动作':14,'动作|器物':12,'器物|动作':12,
+    '数量|植物':12,'植物|数量':12,'数量|自然':12,'自然|数量':12,'抽象|植物':12,'植物|抽象':12,
+    '居所|植物':11,'植物|居所':11,'时间|植物':11,'植物|时间':11,'人称|植物':8,'植物|人称':8,
+    '数量|数量':-6,'人称|人称':-8,'器物|器物':-2
+  };
+  function senseScore(a,b){
+    if(!b) return {v:60,why:'单字意象'};
+    const g1=a.meta.img||'', g2=b.meta.img||'';
+    let v=58, why=[];
+    if(g1 && g2){
+      v += PAIR[g1+'|'+g2]!==undefined ? PAIR[g1+'|'+g2] : 4;
+      if(PAIR[g1+'|'+g2]>10) why.push('意象相生');
+    } else { v = 60; why.push('意象待补'); }
+    const cool=(a.meta.cool?1:0)+(b.meta.cool?1:0);
+    if(cool) v-=Math.min(12,cool*5);
+    return {v:clamp(v,0,100), why:why.join('、')};
+  }
+  function classicScore(a,b){
+    if(!b) return {v:a.meta.q?70:40, why:a.meta.q?'出自诗文':'暂无出处'};
+    const q1=a.meta.q, q2=b.meta.q, same=q1&&q2&&a.meta.tag&&a.meta.tag===b.meta.tag;
+    let v=40, why=[];
+    if(q1&&q2) { v=72; why.push('两字皆有出处'); }
+    else if(q1||q2) { v=64; why.push('一字有出处'); }
+    if(same) { v+=28; why.push('同出一句'); }
+    return {v:clamp(v,0,100), why:why.join('、')};
+  }
+  function rareScore(a,b){
+    const h1=a.meta.heat||3, h2=b?(b.meta.heat||3):h1, avg=(h1+h2)/2;
+    return {v:clamp(100-Math.abs(avg-2.2)*26,0,100), why:'常用度粗估'};
+  }
+
+  function generate(cfg){
+    const surnameChars = Array.from((cfg.surname||'').replace(/[^\p{Script=Han}]/gu,'')).slice(0,2);
+    const lastChar = surnameChars.length ? surnameChars[surnameChars.length-1] : '';
+    const surnameOverride = cfg.surnameReading || (SR[lastChar] ? SR[lastChar].slice(0,4) : null);
+    const sn = lastChar ? info(lastChar, surnameOverride) : {p:'',t:0,i:'',f:'',s:0,st:'O',known:false,meta:{}};
+    const taboo = (cfg.taboo||[]);
+    const blocked = new Set(cfg.rejected||[]);
+    const usable = (cfg.pool||[]).filter(c=>taboo.indexOf(c)<0 && surnameChars.indexOf(c)<0);
+    const unknown = usable.filter(c=>!(c in D));
+    const combos=[];
+    for(const a of usable) for(const b of usable){ if(a!==b) combos.push([a,b]); }
+    if(cfg.includeSingle) for(const a of usable) combos.push([a]);
+    let afterFilter=0;
+    const rows=[];
+    for(const combo of combos){
+      const given = combo.join('');
+      const full = surnameChars.join('')+given;
+      if(blocked.has(full)) continue;
+      let hard=false, reason='';
+      for(const w of BAD_WORDS){ if(full.indexOf(w)>=0) {hard=true;reason='歧义词';break;} }
+      if(!hard){
+        const ia=info(combo[0]), ib=combo[1]?info(combo[1]):null;
+        if(ia.known && ia.p===sn.p && ia.t===sn.t){ hard=true; reason='与姓氏同音'; }
+        if(!hard && ib && ia.p===ib.p && ia.t===ib.t){ hard=true; reason='两字同音同调'; }
+        if(!hard && cfg.strict){
+          const syl = [sn.p,ia.p,ib?ib.p:''].join('');
+          for(const w of BAD_PINYIN){ if(syl.indexOf(w)>=0){ hard=true;reason='谐音风险';break; } }
+        }
+      }
+      if(hard) continue;
+      afterFilter++;
+      const ia=info(combo[0]), ib=combo[1]?info(combo[1]):null;
+      const sd=soundScore(sn,ia,ib), sh=shapeScore(ia,ib), se=senseScore(ia,ib), cl=classicScore(ia,ib), ra=rareScore(ia,ib);
+      let ho={v:85,why:''};
+      const syl=[sn.p,ia.p,ib?ib.p:''].join('');
+      for(const w of BAD_PINYIN){ if(syl.indexOf(w)>=0){ ho={v:25,why:'普通话谐音待确认'}; break; } }
+      const dims={sound:sd.v,shape:sh.v,sense:se.v,classic:cl.v,rare:ra.v,homophone:ho.v};
+      const w=cfg.weights||{};
+      let total=0, wsum=0;
+      for(const [k] of DIMS){ const wk=Number(w[k]||0); total+=dims[k]*wk; wsum+=wk; }
+      total = wsum ? total/wsum : 0;
+      const quotes=[];
+      if(ia.meta.q) quotes.push({q:ia.meta.q,b:ia.meta.b,tag:ia.meta.tag});
+      if(ib && ib.meta.q && ib.meta.q!==ia.meta.q) quotes.push({q:ib.meta.q,b:ib.meta.b,tag:ib.meta.tag});
+      const sameSentence = !!(ia.meta.tag && ib && ib.meta.tag===ia.meta.tag);
+      const pinyin=[].concat(surnameChars.slice(0,-1).map(c=>info(c)), [sn], [ia], ib?[ib]:[]);
+      rows.push({full,given,combo,sn:surnameChars.join(''),total,dims,quotes,sameSentence,
+        notes:[ia.meta.note,ib?ib.meta.note:''].filter(Boolean),
+        why:[sd.why,sh.why,se.why,cl.why].filter(Boolean),
+        unknown:combo.filter(c=>!(c in D)),
+        py:pinyin.map(x=>toneMark(x.p,x.t)).join(' '),
+        syl:syl});
+    }
+    const sk=cfg.sortKey||'total', desc=cfg.sortDesc!==false;
+    const val=r=>sk==='total'?r.total:r.dims[sk];
+    rows.sort((a,b)=>(desc?val(b)-val(a):val(a)-val(b)) || a.full.localeCompare(b.full,'zh'));
+    const stats={poolSize:(cfg.pool||[]).length,usableSize:usable.length,unknown:unknown.length,
+      combos:combos.length,afterFilter:afterFilter,scored:rows.length,shown:Math.min(cfg.limit||20,rows.length)};
+    return {stats:stats, rows:rows, surnameReading:sn};
+  }
+
+  function learn(weights, likedRows, allRows){
+    if(!likedRows || likedRows.length<2) return {weights:weights, changed:false, n:likedRows?likedRows.length:0};
+    const base=allRows;
+    if(!base.length) return {weights:weights,changed:false,n:likedRows.length};
+    const out={};
+    for(const [k] of DIMS){
+      const avg=a=>a.reduce((s,r)=>s+r.dims[k],0)/a.length;
+      const delta=(avg(likedRows)-avg(base))/100;
+      const w0=Number(weights[k]||0);
+      out[k]=Math.round(clamp(w0*(1+1.4*delta),w0*0.4,w0*2.2)*10)/10;
+    }
+    return {weights:out,changed:true,n:likedRows.length};
+  }
+  return {generate:generate, learn:learn, DIMS:DIMS, info:info, toneMark:toneMark};
+})();
+
+
+
+
+
+</script>
+
+<script>
+(function(){
+  const E=window.NAME_ENGINE, D=window.HANZI_DATA, SR=window.SURNAME_READING;
+  const KEY='shiming-mvp-v1';
+  const DEF={surname:'林',pool:window.SEED_POOL.slice(),
+    weights:{sound:25,shape:12,sense:22,classic:16,rare:10,homophone:15},
+    taboo:'',single:false,strict:false,limit:20,sortKey:'total',sortDesc:true,page:1,
+    liked:[],rejected:[],surnameReading:null};
+  let S=load(), CACHE=null, SHOWN=[], PAGES=1, SEL=null;
+  function load(){
+    try{
+      const o=JSON.parse(localStorage.getItem(KEY)||'{}');
+      return Object.assign({},DEF,o,{
+        pool:(Array.isArray(o.pool)?o.pool:DEF.pool).slice(),
+        weights:Object.assign({},DEF.weights,o.weights||{}),
+        liked:(o.liked||[]).slice(), rejected:(o.rejected||[]).slice()
+      });
+    }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  const $=id=>document.getElementById(id);
+  function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),1400); }
+
+  function surnameInfo(){
+    const chars=Array.from((S.surname||'').replace(/[^\p{Script=Han}]/gu,'')).slice(0,2);
+    if(!chars.length) return null;
+    const last=chars[chars.length-1], d=D[last], ov=SR[last];
+    const base=S.surnameReading||(ov?ov.slice(0,4):(d?d.slice(0,4):['',0,'','']));
+    return {chars:chars,last:last,base:base,poly:ov?(ov[4]||[]):[],ov:ov};
+  }
+
+  function renderControls(){
+    $('surname').value=S.surname;
+    const si=surnameInfo();
+    $('surnameBig').textContent=si?si.chars.join(''):'—';
+    $('surnameBig').className='surname-big'+(si?'':' empty');
+    if(si){
+      let t='姓氏读音 '+E.toneMark(si.base[0],si.base[1])+(si.chars.length>1?'（按末字连读）':'');
+      if(si.poly.length>1) t+=' · <button id="cycleReading">切换读音</button>';
+      if(!si.base[0]) t='该姓氏未收录读音，音律维度按中性计';
+      $('reading').innerHTML=t;
+      const b=$('cycleReading');
+      if(b) b.onclick=()=>{
+        const I=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s'];
+        const cand=[si.ov.slice(0,4)].concat(si.poly.map(p=>{ const pl=p[0]; let ini='',fin=pl; for(const z of I) if(pl.startsWith(z)){ini=z;fin=pl.slice(z.length);break;} return [pl,p[1],ini,fin]; }));
+        const seen=new Set(), all=[];
+        for(const x of cand){ const k=x[0]+x[1]; if(!seen.has(k)){ seen.add(k); all.push(x); } }
+        if(all.length<2) return;
+        const idx=all.findIndex(x=>x[0]===si.base[0]&&x[1]===si.base[1]);
+        S.surnameReading=all[(idx+1+all.length)%all.length]||null;
+        save(); renderAll();
+      };
+    } else $('reading').textContent='';
+
+    $('pool').innerHTML=S.pool.map(c=>'<span class="chip'+(D[c]?'':' unknown')+'" title="'+(D[c]?'':'未收录读音 · 音形义按中性计')+'">'+c+'<button data-del="'+c+'" aria-label="删除">×</button></span>').join('');
+    $('poolCount').textContent=S.pool.length+' 字';
+    $('taboo').value=S.taboo; $('single').checked=S.single; $('strict').checked=S.strict;
+    $('limit').value=String(S.limit); $('sortKey').value=S.sortKey; $('sortDir').value=S.sortDesc?'desc':'asc';
+    $('weights').innerHTML=E.DIMS.map(([k,n])=>'<div class="wrow"><label>'+n+'</label><input type="range" min="0" max="40" value="'+S.weights[k]+'" data-w="'+k+'"><output>'+S.weights[k]+'</output></div>').join('');
+    const n=S.liked.length, r=S.rejected.length;
+    $('fbNote').innerHTML = n>=2
+      ? '已根据 <b>'+n+'</b> 个喜欢样本反推权重并重新排序；淘汰 <b>'+r+'</b> 个。继续点「喜欢」会持续收敛。'
+      : '点候选行上的「喜欢」，系统会用你选中的特征反推权重并重新排序。'+(r?'已淘汰 '+r+' 个。':'');
+  }
+
+  function compute(){
+    const si=surnameInfo();
+    const taboo=Array.from((S.taboo||'').replace(/[^\p{Script=Han}]/gu,''));
+    const cfg={surname:S.surname,pool:S.pool,weights:S.weights,taboo:taboo,
+      includeSingle:S.single,strict:S.strict,limit:99999,sortKey:S.sortKey,sortDesc:S.sortDesc,
+      rejected:S.rejected,surnameReading:si?si.base:null};
+    const prelim=E.generate(cfg);
+    const lr=E.learn(S.weights,S.liked.map(n=>prelim.rows.find(r=>r.full===n)).filter(Boolean),prelim.rows);
+    cfg.weights=lr.weights;
+    const res=E.generate(cfg);
+    CACHE=res;
+    return {res:res,learned:lr.changed,n:lr.n};
+  }
+
+  function pagerHTML(pages,total){
+    const at1=S.page<=1, atEnd=S.page>=pages;
+    return '<button class="btn" data-page="first" '+(at1?'disabled':'')+'>«</button>'+
+      '<button class="btn" data-page="prev" '+(at1?'disabled':'')+'>‹</button>'+
+      '<span class="info">第 <input type="number" class="jump" min="1" max="'+pages+'" value="'+S.page+'"> / '+pages+' 页 · 共 '+total.toLocaleString()+' 条</span>'+
+      '<button class="btn" data-page="next" '+(atEnd?'disabled':'')+'>›</button>'+
+      '<button class="btn" data-page="last" '+(atEnd?'disabled':'')+'>»</button>';
+  }
+  function goPage(p,pages){
+    S.page=Math.max(1,Math.min(pages,Number(p)||1)); save(); renderAll(true);
+    const el=$('cards'); if(el&&el.scrollIntoView){ try{ el.scrollIntoView({block:'nearest'}); }catch(e){} }
+  }
+
+  function sparkHTML(r){
+    return E.DIMS.map(([k,n])=>'<i style="--h:'+Math.max(3,Math.round(r.dims[k]*0.22))+'px" title="'+n+' '+Math.round(r.dims[k])+'"></i>').join('');
+  }
+  function rowHTML(r,idx){
+    const liked=S.liked.indexOf(r.full)>=0, sel=SEL===r.full;
+    const bd=[];
+    if(r.sameSentence) bd.push('<span class="bdg g">同出一句</span>');
+    if(r.quotes.length) bd.push('<span class="bdg b">典 '+r.quotes.length+'</span>');
+    if(r.unknown.length) bd.push('<span class="bdg a">未收录</span>');
+    if(liked) bd.push('<span class="bdg b">♥</span>');
+    return '<div class="row'+(sel?' sel':'')+'" data-row="'+r.full+'">'+
+      '<div class="rank">'+String(idx+1).padStart(2,'0')+'</div>'+
+      '<div class="nm"><div class="name"><span class="sn">'+r.sn+'</span>'+r.given+'</div><div class="py">'+r.py+'</div></div>'+
+      '<div class="spark">'+sparkHTML(r)+'</div>'+
+      '<div class="badges">'+bd.join('')+'</div>'+
+      '<div class="sc">'+r.total.toFixed(1)+'</div>'+
+      '<div class="rowacts">'+
+        '<button class="iconbtn" data-copy="'+r.full+'" title="复制">⧉</button>'+
+        '<button class="iconbtn'+(liked?' on':'')+'" data-like="'+r.full+'" title="喜欢">'+(liked?'♥':'♡')+'</button>'+
+        '<button class="iconbtn" data-reject="'+r.full+'" title="淘汰">×</button>'+
+      '</div></div>';
+  }
+
+  function radarSVG(dims){
+    const cx=115,cy=103,R=66,n=6;
+    const keys=['sound','shape','sense','classic','rare','homophone'];
+    const names=['音','形','义','典','重','谐'];
+    const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+    let g='';
+    for(const f of [0.34,0.67,1]){
+      g+='<polygon points="'+keys.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="var(--line)" stroke-width="0.8"/>';
+    }
+    for(let i=0;i<n;i++){const p=pt(i,R);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--line2)" stroke-width="0.8"/>';}
+    const dp=keys.map((k,i)=>pt(i,R*Math.max(0.04,dims[k]/100)).map(v=>v.toFixed(1)).join(',')).join(' ');
+    g+='<polygon points="'+dp+'" fill="var(--blue)" fill-opacity="0.14" stroke="var(--blue)" stroke-width="1.6" stroke-linejoin="round"/>';
+    keys.forEach((k,i)=>{const p=pt(i,R*Math.max(0.04,dims[k]/100));g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.1" fill="var(--blue)"/>';});
+    names.forEach((nm,i)=>{const p=pt(i,R+17);g+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--ink3)">'+nm+'</text>';});
+    return '<svg class="radar" viewBox="0 0 230 206" role="img" aria-label="六维评分雷达图">'+g+'</svg>';
+  }
+
+  function renderDetail(){
+    const r=SHOWN.find(x=>x.full===SEL)||SHOWN[0];
+    if(!r){ $('detailBody').innerHTML='<div class="dsec" style="border:none;text-align:center;color:var(--ink3);font-size:12px;padding:40px 0">暂无候选可聚焦</div>'; return; }
+    const idx=CACHE?CACHE.rows.findIndex(x=>x.full===r.full):0;
+    const liked=S.liked.indexOf(r.full)>=0;
+    const quotes=r.quotes.slice(0,2).map(q=>'<div class="quote'+(r.sameSentence?' same':'')+'">「'+q.q+'」<span class="src">'+q.b+'</span></div>').join('');
+    const tags=[];
+    if(r.sameSentence) tags.push('<span class="tag good">同出一句</span>');
+    if(r.notes.length) tags.push('<span class="tag">'+r.notes.join(' · ')+'</span>');
+    if(r.why.length) tags.push('<span class="tag">'+[...new Set(r.why)].slice(0,2).join(' · ')+'</span>');
+    if(r.unknown.length) tags.push('<span class="tag warn">'+r.unknown.join('')+' 未收录读音 · 音形义按中性计</span>');
+    const dt=E.DIMS.map(([k,n])=>'<div class="dtrow"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+r.dims[k]+'%"></div></div><em>'+Math.round(r.dims[k])+'</em></div>').join('');
+    $('detailBody').innerHTML=
+      '<div class="dhead"><span class="eyebrow">聚焦详情</span><span class="eyebrow num">NO. '+String(idx+1).padStart(2,'0')+'</span></div>'+
+      '<div class="bigname"><span class="sn">'+r.sn+'</span>'+r.given+'</div>'+
+      '<div class="bigpy">'+r.py+'</div>'+
+      '<div class="dscore"><b>'+r.total.toFixed(1)+'</b><span>综合分 · 六维加权</span></div>'+
+      radarSVG(r.dims)+'<div class="dtable">'+dt+'</div>'+
+      (quotes?'<div class="dsec"><div class="eyebrow">诗文出处</div>'+quotes+'</div>':'')+
+      (tags.length?'<div class="dsec"><div class="eyebrow">判读依据</div><div class="tags">'+tags.join('')+'</div></div>':'')+
+      '<div class="dacts"><button class="btn" data-copy="'+r.full+'">复制</button>'+
+      '<button class="btn'+(liked?' on':'')+'" data-like="'+r.full+'">'+(liked?'♥ 已喜欢':'♡ 喜欢')+'</button>'+
+      '<button class="btn" data-reject="'+r.full+'">淘汰</button></div>';
+    const body=$('detailBody'); body.classList.remove('fadein'); void body.offsetWidth; body.classList.add('fadein');
+  }
+
+  function selectRow(full){
+    SEL=full;
+    [...document.querySelectorAll('[data-row]')].forEach(x=>x.classList.toggle('sel',x.dataset.row===full));
+    renderDetail();
+  }
+
+  function renderAll(sideOnly){
+    if(!sideOnly) renderControls();
+    const out=compute(), res=out.res, st=res.stats, total=res.rows.length, size=S.limit;
+    PAGES=Math.max(1,Math.ceil(total/size));
+    S.page=Math.max(1,Math.min(PAGES,S.page));
+    const start=(S.page-1)*size;
+    SHOWN=res.rows.slice(start,start+size);
+    if(!SHOWN.some(x=>x.full===SEL)) SEL=SHOWN.length?SHOWN[0].full:null;
+    $('kPool').textContent=st.poolSize; $('kCombos').textContent=st.combos.toLocaleString();
+    $('kScored').textContent=st.scored.toLocaleString(); $('kShown').textContent=SHOWN.length;
+    const f=[['字池',st.poolSize],['可用',st.usableSize],['组合',st.combos],['有效候选',st.afterFilter],['本页',SHOWN.length]];
+    const widths=[100,88,76,64,52];
+    $('funnel').innerHTML=f.map((x,i)=>'<div class="fbar" style="--w:'+widths[i]+'%;--idx:'+i+'"><div class="fillbar"></div><span class="fn">'+x[0]+'</span><span class="fv">'+Number(x[1]).toLocaleString()+'</span></div>').join('');
+    const kn=E.DIMS.filter(([k])=>k===S.sortKey).map(([,n])=>n)[0];
+    $('barMeta').textContent='第 '+(SHOWN.length?start+1:0)+'–'+(start+SHOWN.length)+' 条 / 共 '+total.toLocaleString()+' 条 · 按'+
+      (S.sortKey==='total'?'六维加权综合分':kn+' 维度')+(S.sortDesc?'从高到低':'从低到高')+
+      (out.learned?' · 权重已按 '+out.n+' 次喜欢自适应':'');
+    $('pagerTop').innerHTML=total?pagerHTML(PAGES,total):'';
+    $('pagerBottom').innerHTML=total?pagerHTML(PAGES,total):'';
+    $('empty').style.display=SHOWN.length?'none':'block';
+    $('cards').innerHTML=SHOWN.map((r,j)=>rowHTML(r,start+j)).join('');
+    renderDetail();
+  }
+
+  function copyName(n){
+    const r=CACHE.rows.find(x=>x.full===n); if(!r) return;
+    const txt=r.full+'（'+r.py+'）'+(r.quotes.length?'\n'+r.quotes.map(q=>'「'+q.q+'」'+q.b).join('\n'):'');
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('已复制 '+r.full); }catch(e){ toast('复制失败，请手动选择'); }
+    document.body.removeChild(ta);
+  }
+  function toggleLike(n){
+    const i=S.liked.indexOf(n);
+    if(i>=0) S.liked.splice(i,1); else { S.liked.push(n); S.rejected=S.rejected.filter(x=>x!==n); }
+    save(); renderAll();
+  }
+  function reject(n){
+    if(S.rejected.indexOf(n)<0) S.rejected.push(n);
+    S.liked=S.liked.filter(x=>x!==n);
+    if(SEL===n) SEL=null;
+    save(); renderAll();
+  }
+
+  document.addEventListener('click',e=>{
+    const T=(e.target&&e.target.closest)?e.target:null; if(!T) return;
+    const cp=T.closest('[data-copy]'); if(cp){ copyName(cp.dataset.copy); return; }
+    const lk=T.closest('[data-like]'); if(lk){ toggleLike(lk.dataset.like); return; }
+    const rj=T.closest('[data-reject]'); if(rj){ reject(rj.dataset.reject); return; }
+    const del=T.closest('[data-del]'); if(del){ S.pool=S.pool.filter(x=>x!==del.dataset.del); S.page=1; save(); renderAll(); return; }
+    const pg=T.closest('[data-page]'); if(pg){ const a=pg.dataset.page; goPage(a==='first'?1:a==='last'?PAGES:a==='prev'?S.page-1:S.page+1,PAGES); return; }
+    const row=T.closest('[data-row]'); if(row){ selectRow(row.dataset.row); return; }
+    if(T.id==='addBtn') addChar();
+    if(T.id==='resetBtn'){ S=JSON.parse(JSON.stringify(DEF)); SEL=null; save(); renderAll(); toast('已恢复默认字池与权重'); }
+  });
+  function addChar(){
+    const v=Array.from(($('newChar').value||'').replace(/[^\p{Script=Han}]/gu,''))[0]||'';
+    if(!v){ toast('请输入一个汉字'); return; }
+    if(S.pool.indexOf(v)>=0){ toast('字池里已有 '+v); return; }
+    S.pool.push(v); $('newChar').value=''; S.page=1; save(); renderAll();
+    toast(D[v]?'已添加 '+v:'已添加 '+v+'（读音未收录，相关维度按中性计）');
+  }
+  let tmr;
+  function onChange(fn){ return e=>{ fn(e); S.page=1; save(); clearTimeout(tmr); tmr=setTimeout(()=>renderAll(),160); }; }
+  $('surname').addEventListener('input',onChange(e=>{ S.surname=e.target.value; S.surnameReading=null; }));
+  $('taboo').addEventListener('input',onChange(e=>{ S.taboo=e.target.value; }));
+  $('single').addEventListener('change',e=>{ S.single=e.target.checked; S.page=1; save(); renderAll(); });
+  $('strict').addEventListener('change',e=>{ S.strict=e.target.checked; S.page=1; save(); renderAll(); });
+  $('limit').addEventListener('change',e=>{ S.limit=Number(e.target.value); S.page=1; save(); renderAll(); });
+  $('sortKey').addEventListener('change',e=>{ S.sortKey=e.target.value; S.page=1; save(); renderAll(); });
+  $('sortDir').addEventListener('change',e=>{ S.sortDesc=e.target.value==='desc'; S.page=1; save(); renderAll(); });
+  $('weights').addEventListener('input',e=>{
+    const inp=(e.target&&e.target.closest)?e.target.closest('[data-w]'):null; if(!inp) return;
+    S.weights[inp.dataset.w]=Number(inp.value);
+    inp.nextElementSibling.textContent=inp.value;
+    S.page=1; save(); clearTimeout(tmr); tmr=setTimeout(()=>renderAll(true),120);
+  });
+  document.addEventListener('change',e=>{
+    const T=(e.target&&e.target.closest)?e.target:null; if(!T) return;
+    const j=T.closest('.pager .jump');
+    if(j){ goPage(j.value,PAGES); }
+  });
+  document.addEventListener('keydown',e=>{
+    const T=(e.target&&e.target.closest)?e.target:null;
+    if(T&&T.closest('.pager .jump')&&e.key==='Enter'){ e.preventDefault(); goPage(T.value,PAGES); return; }
+    const ae=document.activeElement;
+    if(ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName||'')) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); goPage(S.page+1,PAGES); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); goPage(S.page-1,PAGES); }
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      const rows=[...document.querySelectorAll('[data-row]')];
+      if(!rows.length) return;
+      const i=rows.findIndex(x=>x.dataset.row===SEL);
+      const j=e.key==='ArrowDown'?Math.min(rows.length-1,i+1):Math.max(0,i-1);
+      selectRow(rows[j].dataset.row);
+      if(rows[j].scrollIntoView){ try{ rows[j].scrollIntoView({block:'nearest'}); }catch(err){} }
+      e.preventDefault();
+    }
+  });
+  renderAll();
+})();
+
+</script>
+</body>
+</html>
