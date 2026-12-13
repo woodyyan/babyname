@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落名 · 图标规范 / 落印</title>
+<style>
+:root{
+  --paper:#F7F5EF; --card:#FFFFFF; --line:#E7E6DF; --line2:#F0EFE9;
+  --ink:#223631; --ink2:#5D6B66; --ink3:#98A29D;
+  --jade:#2C4741; --jade-deep:#1E332E; --jade-soft:#EAF0EC;
+  --cinnabar:#B65442; --cinnabar-deep:#9E4636; --cinnabar-soft:#F3E4DE;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --sh:0 1px 2px rgba(34,54,49,.03),0 8px 24px rgba(34,54,49,.045);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px 72px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--ink3);font-weight:500}
+h1,h2,h3,p{margin:0}
+h1{font-family:var(--serif);font-size:60px;font-weight:600;letter-spacing:.08em;line-height:1.2}
+h2{font-size:20px;font-weight:600;letter-spacing:.01em}
+h3{font-size:14px;font-weight:600}
+.sub{color:var(--ink2);font-size:14px;max-width:520px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+
+/* masthead */
+.masthead{padding:52px 0 34px;display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:center}
+.masthead .lead{margin-bottom:18px}
+.masthead .rule{width:44px;height:2px;background:var(--cinnabar);margin:26px 0}
+.hero-mark{height:330px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;position:relative}
+.hero-mark .mk{width:156px;height:156px;color:var(--jade)}
+.hero-mark .corner{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.16em;color:var(--ink3)}
+.mk{color:var(--jade);display:block;flex:none}
+
+/* section */
+section{margin-top:46px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .no{font-size:11px;letter-spacing:.14em;color:var(--cinnabar);font-weight:600}
+.sechead .note{font-size:12px;color:var(--ink3);margin-left:auto;letter-spacing:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pad{padding:22px 24px}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:500;margin-bottom:10px}
+.num{font-family:var(--serif);font-size:34px;color:var(--jade);line-height:1}
+.concept p{font-size:12px;color:var(--ink2);margin-top:12px}
+.concept h3{margin-top:14px}
+
+/* palette */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw-chip{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.sw-chip .bar{height:74px}
+.sw-chip .meta{padding:10px 12px 12px}
+.sw-chip b{display:block;font-size:12px;font-weight:600}
+.sw-chip code{font-size:11px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sw-chip span{display:block;font-size:10px;color:var(--ink3);margin-top:5px}
+
+/* compare & grid spec */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:center}
+.spec{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:center}
+.gridbox{width:340px;height:340px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+th{color:var(--ink3);font-weight:500;width:120px;letter-spacing:.04em}
+td{color:var(--ink2)}
+td b{color:var(--ink);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:var(--line2);padding:2px 5px;border-radius:4px;color:var(--jade)}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sz{padding:26px 12px 20px;text-align:center;border-right:1px solid var(--line2)}
+.sz:last-child{border-right:none}
+.sz .holder{height:76px;display:flex;align-items:center;justify-content:center}
+.sz b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.sz span{display:block;font-size:10px;color:var(--ink3);margin-top:4px;line-height:1.5}
+
+/* states & variants */
+.state{padding:24px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:186px;justify-content:center}
+.state .mk{width:52px;height:52px}
+.state .label{font-size:11px;color:var(--ink3);letter-spacing:.08em}
+.state.hover{--seal:#9E4636;color:var(--jade-deep)}
+.state.selected{background:var(--jade);border-color:var(--jade)}
+.state.selected .mk{color:#F7F4EC}
+.state.selected .label{color:#B9C9C1}
+.state.disabled{--seal:currentColor;opacity:.32}
+.variant{padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:200px;justify-content:center}
+.variant .box{height:88px;display:flex;align-items:center;justify-content:center;width:100%;border-radius:10px}
+.variant.inv .box{background:var(--jade-deep)}
+.variant img{width:64px;height:64px;display:block}
+.variant .fn{font-size:11px;color:var(--ink);font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.variant .desc{font-size:10px;color:var(--ink3);text-align:center;line-height:1.5}
+
+/* usage */
+ul{margin:0;padding-left:18px;color:var(--ink2);font-size:12px}
+li{margin:6px 0}
+.callout{margin-top:22px;background:var(--jade-soft);border-left:3px solid var(--jade);border-radius:0 12px 12px 0;padding:16px 20px;font-size:12px;color:var(--ink2)}
+.callout b{color:var(--jade)}
+.prompt{margin-top:16px;background:var(--jade-deep);color:#DCE7E1;border-radius:12px;padding:20px 24px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.prompt b{color:#E8A693;font-weight:500}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+@media(max-width:900px){
+  .masthead,.spec{grid-template-columns:1fr}
+  .grid3,.grid4,.grid2{grid-template-columns:1fr 1fr}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .sizes{grid-template-columns:repeat(3,1fr)}
+  .sz:nth-child(3){border-right:none}
+  .compare{grid-template-columns:1fr}
+  .gridbox{width:100%;height:auto;aspect-ratio:1}
+  h1{font-size:44px}
+  .wrap{padding:0 20px 48px}
+}
+</style>
+</head>
+<body>
+
+<!-- 可复用图标定义：与交付 SVG 完全同一几何 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
+      <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M8.5 7.2 V15.4"/><path d="M12.4 7.2 V13.2"/><path d="M16.3 7.2 V10.6"/>
+    </g>
+    <path d="M16.3 14.3 H21.6 V16.55 A5.05 5.05 0 0 1 16.55 21.6 H14.3 V16.3 A2 2 0 0 1 16.3 14.3 Z" fill="var(--seal,#B65442)"/>
+    <rect x="16.5" y="16.5" width="3.2" height="3.2" rx="0.75" fill="var(--baiwen,#F7F4EC)"/>
+  </symbol>
+  <symbol id="mk-v10" viewBox="0 0 24 24">
+    <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="4.2" fill="none" stroke="#2C4741" stroke-width="1.7"/>
+    <g fill="none" stroke="#2C4741" stroke-width="1.7" stroke-linecap="round">
+      <path d="M7.3 8.3 H16.7"/><path d="M7.3 12 H14.8"/><path d="M7.3 15.7 H12.4"/>
+    </g>
+    <rect x="14.9" y="14.9" width="5.6" height="5.6" rx="1.5" fill="#B65442" stroke="#F7F4EC" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="mk-v12" viewBox="0 0 24 24">
+    <g fill="none" stroke="#2C4741" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
+      <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
+    </g>
+    <g fill="none" stroke="#2C4741" stroke-width="1.7" stroke-linecap="round">
+      <path d="M7.3 8.3 H16.7"/><path d="M7.3 12 H14.8"/><path d="M7.3 15.7 H12.4"/>
+    </g>
+    <path d="M17.7 15.7 H21.6 V16.55 A5.05 5.05 0 0 1 16.55 21.6 H15.7 V17.7 A2 2 0 0 1 17.7 15.7 Z" fill="#B65442"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow lead">ICON SYSTEM · 落名 / LUOMING</div>
+      <h1>落印</h1>
+      <div class="rule"></div>
+      <p class="sub">一方诗笺，三列竖排渐收的诗句，右下角一枚带白文印面的朱砂钤印。<br>不是「翻书」，也不是「便签」，而是<b>由诗拈字、落款定名</b>——与产品「分层漏斗 → 聚焦精选」同一条叙事线。</p>
+      <p class="sub" style="font-size:12px;color:var(--ink3);margin-top:20px">主色：松烟墨黛 <code>#2C4741</code>　·　点睛：低饱和朱砂 <code>#B65442</code></p>
+    </div>
+    <div class="hero-mark">
+      <svg class="mk"><use href="#mk"/></svg>
+      <div class="corner">24 × 24 GRID · FULL COLOR</div>
+    </div>
+  </div>
+
+  <!-- 01 概念 -->
+  <section>
+    <div class="sechead"><span class="no">01</span><h2>概念解构</h2><span class="note">每个构件都必须承担语义，不堆装饰</span></div>
+    <div class="grid3">
+      <div class="card pad concept"><div class="num">一</div><div class="kicker">诗笺 / 印面</div><h3>圆角方笺</h3><p>3.25 → 20.75 的圆角方框，既是摊开的一页诗笺，也是一方待落的印面。4.2 圆角取「纸边柔、印面正」的中间值，不做尖锐直角。</p></div>
+      <div class="card pad concept"><div class="num">二</div><div class="kicker">诗句 / 收敛</div><h3>竖排三列</h3><p>8.2 / 6.0 / 3.4 网格单位的竖列递减，取中式竖写诗句的形制，避开「圆角框 + 三条横线」的笔记应用符号；端点圆头，像墨迹收笔。</p></div>
+      <div class="card pad concept"><div class="num">三</div><div class="kicker">定名 / 钤印</div><h3>朱砂白文印</h3><p>共边共弧、内外柔角的嵌角块内，印面占 7.3 网格单位，内挖 3.2² 纸色白文印面（汉印白文的极简抽象），让朱砂读作「一方印」而非角标；16px 版白文 3.4²。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">△</span><h2>v1.0 → v1.4 演进</h2><span class="note">分离 → 柔角 → 落款 → 印面放大，每轮只解一个问题</span></div>
+    <div class="card pad compare">
+      <div style="text-align:center">
+        <svg viewBox="0 0 24 24" style="width:140px;height:140px"><use href="#mk-v10"/></svg>
+        <div style="font-size:11px;color:var(--ink3);margin-top:10px">v1.0 · 柔但分离</div>
+      </div>
+      <div style="text-align:center">
+        <svg viewBox="0 0 24 24" style="width:140px;height:140px"><use href="#mk-v12"/></svg>
+        <div style="font-size:11px;color:var(--ink3);margin-top:10px">v1.2 · 柔角但像笔记</div>
+      </div>
+      <div style="text-align:center">
+        <svg class="mk" style="width:140px;height:140px;margin:0 auto"><use href="#mk"/></svg>
+        <div style="font-size:11px;color:var(--ink3);margin-top:10px">v1.4 · 放大钤印（当前）</div>
+      </div>
+      <div style="grid-column:1/-1;border-top:1px solid var(--line2);padding-top:16px">
+        <ul style="columns:2;column-gap:32px">
+          <li>v1.0 印与框各画各的：边 <code>20.5</code> vs 框线中心 <code>20.75</code>，靠 <code>1.5px</code> 纸色描边隔开，放大看是两件东西。</li>
+          <li>v1.1 以共边共弧解决对齐（外缘 <code>21.6</code>、外弧 <code>r=5.05</code> 同心），但嵌角块内角是 90° 直角，形成硬台阶。</li>
+          <li>v1.2 内角补 <code>r=2.0</code> 内弧，圆角层级收敛为 <code>5.05 → 4.2 → 3.35 → 2.0</code>；但「圆角框 + 三条横线」在小尺寸被读成笔记 / 备忘录应用。</li>
+          <li>v1.3 诗行改<b>竖排三列</b>（<code>8.2 / 6.0 / 3.4</code> 递减），取中式竖写形制，16px 下不再有列表感。</li>
+          <li>朱砂嵌角内挖纸色白文印面（汉印白文抽象），把「角标 / 折角」的读法扭成「白文钤印」。</li>
+          <li>v1.4 印面由 <code>5.9</code> 放大到 <code>7.3</code> 单位（上 / 左边 <code>15.7 → 14.3</code>），白文同步 <code>2.6² → 3.2²</code>、16px 版 <code>3.4²</code>；四档梯度对照后选定，小尺寸识别明显提升，诗句空间未被挤压。</li>
+          <li>共边共弧、柔角、butt 端点藏入 <code>0.3</code>、色板、命名与四变体交接逻辑全部保留。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 色板 -->
+  <section>
+    <div class="sechead"><span class="no">02</span><h2>色彩锚点「黛 · 朱」</h2><span class="note">避开科技蓝，取松烟墨与旧印泥的文人色</span></div>
+    <div class="swatches">
+      <div class="sw-chip"><div class="bar" style="background:#2C4741"></div><div class="meta"><b>墨黛</b><code>#2C4741</code><span>主体 / 默认态</span></div></div>
+      <div class="sw-chip"><div class="bar" style="background:#1E332E"></div><div class="meta"><b>墨黛·深</b><code>#1E332E</code><span>悬停 / 深底</span></div></div>
+      <div class="sw-chip"><div class="bar" style="background:#B65442"></div><div class="meta"><b>朱砂</b><code>#B65442</code><span>唯一强调色</span></div></div>
+      <div class="sw-chip"><div class="bar" style="background:#C96A55"></div><div class="meta"><b>朱砂·亮</b><code>#C96A55</code><span>仅深底反白版</span></div></div>
+      <div class="sw-chip"><div class="bar" style="background:#F3E4DE"></div><div class="meta"><b>印泥浅</b><code>#F3E4DE</code><span>选中底 / 标签底</span></div></div>
+      <div class="sw-chip"><div class="bar" style="background:#F7F4EC;border-bottom:1px solid #E7E6DF"></div><div class="meta"><b>宣纸</b><code>#F7F4EC</code><span>承载底 / 白文留白</span></div></div>
+    </div>
+    <div class="callout"><b>面积纪律：</b>朱砂只出现在图标的「印」与页面的极少数点睛处，整页彩色占比控制在 5% 以内；其余全部由墨黛与中性纸色承担。一旦朱砂扩散到第二个构件，克制感即失效。</div>
+  </section>
+
+  <!-- 03 网格 -->
+  <section>
+    <div class="sechead"><span class="no">03</span><h2>网格基准与描边规范</h2><span class="note">统一 viewBox 0 0 24 24，2px 安全边距</span></div>
+    <div class="card pad spec">
+      <svg class="gridbox" viewBox="0 0 240 240" aria-label="24 网格上的图标构造">
+        <defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0 H0 V10" fill="none" stroke="#EDECE5" stroke-width=".8"/></pattern></defs>
+        <rect width="240" height="240" fill="#fff"/>
+        <rect width="240" height="240" fill="url(#g)"/>
+        <rect x="20" y="20" width="200" height="200" fill="none" stroke="#C9D4CE" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <g transform="scale(10)" color="#2C4741">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">
+            <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
+            <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M8.5 7.2 V15.4"/><path d="M12.4 7.2 V13.2"/><path d="M16.3 7.2 V10.6"/>
+          </g>
+          <path d="M16.3 14.3 H21.6 V16.55 A5.05 5.05 0 0 1 16.55 21.6 H14.3 V16.3 A2 2 0 0 1 16.3 14.3 Z" fill="#B65442"/>
+          <rect x="16.5" y="16.5" width="3.2" height="3.2" rx="0.75" fill="#F7F4EC"/>
+        </g>
+      </svg>
+      <table>
+        <tr><th>网格</th><td><b>24 × 24</b>；框线中心线 <code>3.25–20.75</code>，stroke <code>1.7</code> → 外缘 <code>2.4–21.6</code>、内缘 <code>4.1–19.9</code>。虚线为 2px 安全边距。</td></tr>
+        <tr><th>描边</th><td><code>1.7px</code> 全局统一；框线 <code>linecap="butt"</code>（端点要平口交接）、诗句 <code>round</code>、<code>linejoin="round"</code>。</td></tr>
+        <tr><th>共弧</th><td>四角外弧半径统一 <code>r=5.05</code>；右下角圆心 <code>(16.55,16.55)</code>，朱砂块右下弧与框外弧同心同半径，外轮廓连续。</td></tr>
+        <tr><th>共边 / 柔角</th><td>朱砂块上 / 左边 <code>14.3</code>、右 / 下边 <code>21.6</code>（= 框外缘），印面边长 <code>7.3</code>；内角 <code>r=2.0</code> 圆心 <code>(16.3,16.3)</code>；框线两段 butt 端点仍藏入印面 <code>0.3</code> 单位，杜绝亚像素透光。</td></tr>
+        <tr><th>白文印面</th><td><code>#shiming-baiwen</code>：<code>3.2²</code>、<code>rx=0.75</code>、起点 <code>(16.5,16.5)</code> 的纸色挖空，四角均落在朱砂内（右下角距外弧圆心 <code>4.45 &lt; 5.05</code>）；16px 版 <code>3.4²</code>。这是「钤印」而非「角标」的关键识别点。</td></tr>
+        <tr><th>视觉重量</th><td>三列竖排墨线 ≈ 1.7 单位重；朱砂嵌角约 47 平方单位，挖去白文后彩色净面积约 37（占全图 6.4%），重心由右下收住，但未压过诗行。</td></tr>
+        <tr><th>结构命名</th><td><code>#shiming-frame</code>（2 段 path）/ <code>#shiming-verse</code>（3 段竖排）/ <code>#shiming-seal</code>（填充 path + <code>#shiming-baiwen</code> rect），语义化分组，可直接改色不改形。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 尺寸 -->
+  <section>
+    <div class="sechead"><span class="no">04</span><h2>尺寸档位</h2><span class="note">16 与 20 建议使用光学优化版</span></div>
+    <div class="sizes">
+      <div class="sz"><div class="holder"><svg class="mk" style="width:16px;height:16px"><use href="#mk"/></svg></div><b>16</b><span>favicon<br>标签栏</span></div>
+      <div class="sz"><div class="holder"><svg class="mk" style="width:20px;height:20px"><use href="#mk"/></svg></div><b>20</b><span>按钮内<br>紧凑行</span></div>
+      <div class="sz"><div class="holder"><svg class="mk" style="width:24px;height:24px"><use href="#mk"/></svg></div><b>24</b><span>基准尺寸<br>导航</span></div>
+      <div class="sz"><div class="holder"><svg class="mk" style="width:32px;height:32px"><use href="#mk"/></svg></div><b>32</b><span>品牌区<br>模块入口</span></div>
+      <div class="sz"><div class="holder"><svg class="mk" style="width:48px;height:48px"><use href="#mk"/></svg></div><b>48</b><span>空状态<br>卡片头</span></div>
+      <div class="sz"><div class="holder"><svg class="mk" style="width:76px;height:76px"><use href="#mk"/></svg></div><b>64+</b><span>应用图标<br>分享图</span></div>
+    </div>
+  </section>
+
+  <!-- 05 状态 -->
+  <section>
+    <div class="sechead"><span class="no">05</span><h2>颜色语义与状态</h2><span class="note">状态只改颜色与透明度，不改几何</span></div>
+    <div class="grid4">
+      <div class="card state"><svg class="mk"><use href="#mk"/></svg><div class="label">默认 · 墨黛 + 朱砂</div></div>
+      <div class="card state hover"><svg class="mk"><use href="#mk"/></svg><div class="label">悬停 · 墨黛深 + 朱砂深</div></div>
+      <div class="card state selected"><svg class="mk"><use href="#mk"/></svg><div class="label">选中 · 反白于墨黛底</div></div>
+      <div class="card state disabled"><svg class="mk"><use href="#mk"/></svg><div class="label">禁用 · 单色 32%</div></div>
+    </div>
+  </section>
+
+  <!-- 06 变体 -->
+  <section>
+    <div class="sechead"><span class="no">06</span><h2>交付变体</h2><span class="note">4 个生产级可编辑 SVG，同一几何、同一命名族</span></div>
+    <div class="grid4">
+      <div class="card variant"><div class="box"><img src="shiming-mark.svg" alt="主图标"></div><div class="fn">shiming-mark.svg</div><div class="desc">主色版 · 默认使用</div></div>
+      <div class="card variant"><div class="box"><img src="shiming-mark--mono.svg" alt="单色版"></div><div class="fn">shiming-mark--mono.svg</div><div class="desc">currentColor 单色<br>favicon / 印刷 / 禁用</div></div>
+      <div class="card variant inv"><div class="box"><img src="shiming-mark--inverse.svg" alt="深底反白版"></div><div class="fn">shiming-mark--inverse.svg</div><div class="desc">深底反白 · 朱砂提亮</div></div>
+      <div class="card variant"><div class="box"><img src="shiming-mark--16.svg" alt="16px 优化版"></div><div class="fn">shiming-mark--16.svg</div><div class="desc">描边 2px / 白文 3.4²<br>小尺寸光学优化</div></div>
+    </div>
+  </section>
+
+  <!-- 07 规范 -->
+  <section>
+    <div class="sechead"><span class="no">07</span><h2>使用规范与命名约定</h2><span class="note">一致性优先于个性</span></div>
+    <div class="grid2">
+      <div class="card pad">
+        <div class="kicker">NAMING</div>
+        <table>
+          <tr><th>文件命名</th><td><code>shiming-mark</code> + <code>--{变体}</code>，全小写连字符，不用中文 / 下划线。</td></tr>
+          <tr><th>组内 id</th><td><code>shiming-frame</code>、<code>shiming-verse</code>、<code>shiming-seal</code>；变体组加同名后缀。</td></tr>
+          <tr><th>后续扩展</th><td>同族图标沿用 <code>shiming-{语义}</code>，共用 24 网格、1.7 描边、4.2 圆角与两色板。</td></tr>
+          <tr><th>内部标识</th><td>资产文件与 group id 沿用 <code>shiming-*</code> 前缀，与产品名「落名」解耦，保证已交付引用与本地存储 key 稳定。</td></tr>
+          <tr><th>无障碍</th><td>每枚含 <code>&lt;title&gt;</code> + <code>&lt;desc&gt;</code> 与 <code>aria-labelledby</code>；纯装饰用 <code>aria-hidden="true"</code>。</td></tr>
+        </table>
+      </div>
+      <div class="card pad">
+        <div class="kicker">SPACING &amp; DON'TS</div>
+        <ul>
+          <li>图标四周最小留白 = <b>0.5 × 图标尺寸</b>；与字标组合时间距取 <code>8 / 12 / 16px</code>（对应 24 / 32 / 48 档）。</li>
+          <li>不要拉伸、旋转、加投影、加渐变、改圆角或替换朱砂为其他彩色。</li>
+          <li>不要给图标套圆形 / 方形色块底；嵌角朱砂本身就是视觉锚点，再套底会双重强调。</li>
+          <li>深底只用 <code>--inverse</code>，不要把主色版直接放深底；单色场景只用 <code>--mono</code>。</li>
+          <li><b>语义红线：</b>竖排三列不得改回横排，白文印面不得填色或删除——任一改动都会让小尺寸退化为笔记 / 备忘录图标。</li>
+          <li>印面边长下限 <code>6.6</code> 单位、推荐 <code>7.3</code>；小于下限 16px 下朱砂几乎不可辨，大于 <code>8.0</code> 会挤压诗句并让白文像按钮。</li>
+          <li>最小显示尺寸 16px；低于 16px 不要使用完整版，改用文字标签。</li>
+          <li>字标「落名」用衬线体（Songti SC / Noto Serif CJK SC），与图标的墨线气质一致，字重 500–600。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>字标组合 · 已落地：</b>下方为 masthead 落地示意，图标 30px、间距 11px、衬线字标 15px，右侧中性灰副标题。v1.4 已内联到单文件 <code>index.html</code>，站点色板同步为墨黛 / 朱砂 / 宣纸，仍无外部依赖。</div>
+    <div class="card pad" style="margin-top:14px;display:flex;align-items:center;gap:11px">
+      <svg class="mk" style="width:30px;height:30px"><use href="#mk"/></svg>
+      <b style="font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em">落名</b>
+      <span style="font-size:12px;color:var(--ink3);margin-left:2px">取名工作台 · 分层漏斗 / 六维打分 / 偏好反馈</span>
+    </div>
+  </section>
+
+  <!-- 08 提示词 -->
+  <section>
+    <div class="sechead"><span class="no">08</span><h2>后续扩展的风格提示词模板</h2><span class="note">若要批量生成同族功能图标，用此锚点防风格漂移</span></div>
+    <div class="prompt"><b>STYLE ANCHOR</b>  Minimal B2B UI icon, 24x24 grid, 2px safe margin, 1.7px uniform stroke, round cap/join, corner radius 4.2, geometric and flat, no gradient, no shadow, no 3D, no fill except one accent block.
+<b>PALETTE</b>     Ink jade #2C4741 as the only stroke color; one cinnabar #B65442 solid accent (max 10% area); paper #F7F4EC background or negative-space gap.
+<b>REFERENCE</b>   "shiming-mark": a rounded square frame with three progressively shorter VERTICAL verse columns (Chinese vertical writing, not a horizontal list); the bottom-right corner is one solid cinnabar seal sharing the frame's outer edges and concentric outer corner arc (r=5.05, center 16.55), a softened inner corner (r=2.0), a 7.3-unit cinnabar seal with a softened inner corner (r=2.0) and a paper-white baiwen seal face cut out inside (3.2 units, rx 0.75) — reads as a stamped seal, not a corner badge; seal must stay visible at 16px.
+<b>STRUCTURE</b>   Semantic SVG groups, unified viewBox, no stray anchor points, paths closed where needed, no text outlines.
+<b>NEGATIVE</b>    No brush / scroll / baby / calligraphy-cliché motifs, no horizontal list or note-app / memo icon look, no corner-fold or badge read, no mixed stroke weights, no extra colors, no decorative noise.
+<b>TASK</b>        [在此填入具体功能语义，例如：字池 / 权重 / 出处 / 收藏]，输出与参考同重、同圆角、同留白的单枚图标。</div>
+  </section>
+
+  <footer><span>落名 · 图标规范 v1.4 · 放大钤印</span><span>黛 · 朱 / 24 × 24 / 4 SVG ASSETS · 站点已落地</span></footer>
+</div>
+</body>
+</html>

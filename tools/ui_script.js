@@ -123,8 +123,8 @@
     }
     for(let i=0;i<n;i++){const p=pt(i,R);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--line2)" stroke-width="0.8"/>';}
     const dp=keys.map((k,i)=>pt(i,R*Math.max(0.04,dims[k]/100)).map(v=>v.toFixed(1)).join(',')).join(' ');
-    g+='<polygon points="'+dp+'" fill="var(--blue)" fill-opacity="0.14" stroke="var(--blue)" stroke-width="1.6" stroke-linejoin="round"/>';
-    keys.forEach((k,i)=>{const p=pt(i,R*Math.max(0.04,dims[k]/100));g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.1" fill="var(--blue)"/>';});
+    g+='<polygon points="'+dp+'" fill="var(--jade)" fill-opacity="0.14" stroke="var(--jade)" stroke-width="1.6" stroke-linejoin="round"/>';
+    keys.forEach((k,i)=>{const p=pt(i,R*Math.max(0.04,dims[k]/100));g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.1" fill="var(--jade)"/>';});
     names.forEach((nm,i)=>{const p=pt(i,R+17);g+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--ink3)">'+nm+'</text>';});
     return '<svg class="radar" viewBox="0 0 230 206" role="img" aria-label="六维评分雷达图">'+g+'</svg>';
   }

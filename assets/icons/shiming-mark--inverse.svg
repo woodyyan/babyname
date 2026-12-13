@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-labelledby="shiming-title shiming-desc">
+  <title id="shiming-title">落名 · 落印（深底反白）</title>
+  <desc id="shiming-desc">深底版本：诗笺与竖排诗句反白为宣纸色，朱砂提亮，白文印面保持纸色；嵌角关系与主色版完全一致。</desc>
+
+  <g id="shiming-mark--inverse">
+    <g id="shiming-frame" stroke="#F7F4EC" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
+      <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
+    </g>
+    <g id="shiming-verse" stroke="#F7F4EC" stroke-width="1.7" stroke-linecap="round">
+      <path d="M8.5 7.2 V15.4"/>
+      <path d="M12.4 7.2 V13.2"/>
+      <path d="M16.3 7.2 V10.6"/>
+    </g>
+    <g id="shiming-seal">
+      <path d="M16.3 14.3 H21.6 V16.55 A5.05 5.05 0 0 1 16.55 21.6 H14.3 V16.3 A2 2 0 0 1 16.3 14.3 Z" fill="#C96A55"/>
+      <rect id="shiming-baiwen" x="16.5" y="16.5" width="3.2" height="3.2" rx="0.75" fill="#F7F4EC"/>
+    </g>
+  </g>
+</svg>

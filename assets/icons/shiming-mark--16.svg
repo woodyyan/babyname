@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" role="img" aria-labelledby="shiming-title shiming-desc">
+  <title id="shiming-title">落名 · 落印（16px 光学优化）</title>
+  <desc id="shiming-desc">小尺寸优化版：描边加粗至 2，外弧 5.2，印面 7.3 单位、白文 3.4² 保证 16px 可辨，仍与主色版共边共弧。</desc>
+
+  <g id="shiming-mark--16">
+    <g id="shiming-frame" stroke="#2C4741" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M7.45 3.25 H16.55 A4.2 4.2 0 0 1 20.75 7.45 V16.0"/>
+      <path d="M16.0 20.75 H7.45 A4.2 4.2 0 0 1 3.25 16.55 V7.45 A4.2 4.2 0 0 1 7.45 3.25"/>
+    </g>
+    <g id="shiming-verse" stroke="#2C4741" stroke-width="2" stroke-linecap="round">
+      <path d="M8.5 7.2 V15.4"/>
+      <path d="M12.4 7.2 V13.2"/>
+      <path d="M16.3 7.2 V10.6"/>
+    </g>
+    <g id="shiming-seal">
+      <path d="M16.3 14.3 H21.75 V16.55 A5.2 5.2 0 0 1 16.55 21.75 H14.3 V16.3 A2 2 0 0 1 16.3 14.3 Z" fill="#B65442"/>
+      <rect id="shiming-baiwen" x="16.4" y="16.4" width="3.4" height="3.4" rx="0.8" fill="#F7F4EC"/>
+    </g>
+  </g>
+</svg>
